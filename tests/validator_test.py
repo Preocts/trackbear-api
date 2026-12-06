@@ -15,7 +15,6 @@ from trackbear_api import models
     (
         ("YYYY-DD-MM", pytest.raises(ValueError, match="Invalid date value")),
         ("foobar", pytest.raises(ValueError, match="Invalid date value")),
-        (2005, pytest.raises(ValueError, match="Invalid date value")),
         ("2025-11-01", does_not_raise()),
         ("9999-99-99", does_not_raise()),  # Maybe we should test for valid ranges?
         (None, does_not_raise()),

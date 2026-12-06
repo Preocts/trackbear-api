@@ -10,7 +10,7 @@ import pytest
 from trackbear_api import models
 from trackbear_api.exceptions import ModelBuildError
 
-from . import test_parameters
+from . import test_parameters  # pyrefly: ignore[missing-module-attribute]
 
 
 class ModelType(Protocol):

@@ -140,7 +140,7 @@ GOAL_SAVE_TARGET_PAYLOAD = {
     "startDate": "2025-11-01",
     "endDate": "2025-11-30",
     "workIds": [123],
-    "tagIds": [],
+    "tagIds": [],  # pyrefly: ignore[implicit-any-empty-container]
     "starred": False,
     "displayOnProfile": False,
 }

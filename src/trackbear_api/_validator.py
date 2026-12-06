@@ -27,7 +27,7 @@ def check_date(date: str | None) -> None | NoReturn:
     Raises:
         ValueError: When the `date` is not a valid format
     """
-    if date is not None and _DATE_PATTERN.match(str(date)) is None:
+    if date is not None and _DATE_PATTERN.match(date) is None:
         raise ValueError(f"Invalid date value: '{date}'. Must be YYYY-MM-DD")
 
     return None
