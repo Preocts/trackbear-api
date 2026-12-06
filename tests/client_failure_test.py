@@ -20,7 +20,7 @@ import responses
 from trackbear_api import TrackBearClient
 from trackbear_api import exceptions
 
-from . import test_parameters
+from . import test_parameters  # pyrefly: ignore[missing-module-attribute]
 
 ModelType = TypeVar("ModelType")
 

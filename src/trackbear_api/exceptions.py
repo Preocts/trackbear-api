@@ -5,7 +5,7 @@ from __future__ import annotations
 import dataclasses
 
 
-@dataclasses.dataclass(frozen=True, slots=True)
+@dataclasses.dataclass(frozen=True, slots=True, init=False)
 class TrackBearAPIException(Exception):
     """Base exception for all TrackBear API exceptions."""
 
@@ -25,6 +25,7 @@ class ModelBuildError(TrackBearAPIException):
     exception_type: str
     exception_str: str
 
+    # pyrefly: ignore[missing-override-decorator]
     def __str__(self) -> str:
         msg = (
             f"Failure to build the {self.model_name} model from the provided data.\n\n"
@@ -51,6 +52,7 @@ class APIResponseError(TrackBearAPIException):
     code: str
     message: str
 
+    # pyrefly: ignore[missing-override-decorator]
     def __str__(self) -> str:
         return f"TrackBear API Failure ({self.status_code}) {self.code} - {self.message}"
 
@@ -72,5 +74,6 @@ class APITimeoutError(TrackBearAPIException):
     url: str
     timeout: int
 
+    # pyrefly: ignore[missing-override-decorator]
     def __str__(self) -> str:
         return f"HTTP {self.method} timed out after {self.timeout} seconds. '{self.url}' - {self.exception}"

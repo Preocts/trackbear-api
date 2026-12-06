@@ -25,20 +25,18 @@ dependencies = [
 
 [dependency-groups]
 format = [
-    "black",
-    "isort",
+    "black>=26.10.1",
+    "isort>=9.0.2",
 ]
 lint = [
-    "flake8",
-    "flake8-pep585",
-    "mypy",
+    "pyrefly>=1.5.0",
 ]
 dev = [
-    "pytest",
-    "pytest-randomly",
-    "coverage",
-    "types-requests",
-    "responses>=0.25.8",
+    "coverage>=7.17.5",
+    "pytest>=9.2.0",
+    "pytest-randomly>=5.1.0",
+    "responses>=0.26.3",
+    "types-requests>=2.33.0.20261030",
 ]
 
 [project.urls]
@@ -52,7 +50,6 @@ source = "vcs"
 
 [tool.uv]
 exclude-newer = "P7D"
-exclude-newer-package = { certifi = false }
 
 [tool.black]
 line-length = 100
@@ -88,3 +85,15 @@ exclude_lines = [
     "\\.\\.\\.",
     "if TYPE_CHECKING:",
 ]
+
+[tool.pyrefly]
+project-includes = [
+    "src",
+    "tests",
+]
+python-platform = "all"
+preset = "strict"
+
+[tool.pyrefly.errors]
+explicit-any-use = "ignore"
+explicit-any = "ignore"

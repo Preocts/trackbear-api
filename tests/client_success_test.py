@@ -24,7 +24,7 @@ from trackbear_api import TrackBearClient
 from trackbear_api import enums
 from trackbear_api import models
 
-from . import test_parameters
+from . import test_parameters  # pyrefly: ignore[missing-module-attribute]
 
 ModelType = TypeVar("ModelType")
 
