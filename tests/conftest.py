@@ -38,6 +38,7 @@ def add_environs() -> Generator[None, None, None]:
 
 
 @pytest.fixture
+# pyrefly: ignore[unused-parameter]
 def client(add_environs: None) -> TrackBearClient:
     """Create a mock TrackBearClient."""
     return TrackBearClient("test")
