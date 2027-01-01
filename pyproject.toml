@@ -89,7 +89,7 @@ exclude_lines = [
 
 [tool.pyrefly]
 preset = "strict"
-search-path = [ "." ]
+search-path = [ "src", "tests" ]
 
 [tool.pyrefly.errors]
 unused-ignore = "error"
