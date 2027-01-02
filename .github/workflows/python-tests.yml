@@ -1,7 +1,7 @@
 name: "python tests and coverage"
 # Uses:
 # https://github.com/actions/checkout : v7.0.1 de0fac2e4500dabe0009e67214ff5f5447ce83dd
-# https://github.com/astral-sh/setup-uv : v10.3.2 07a047e608db84b3d8c06cd9a7c7dcc9c355c18e
+# https://github.com/astral-sh/setup-uv : v10.4.2 36300bab3f61b84e19f32b6bd26b7897f3c7e951
 
 on:
   pull_request:
@@ -16,7 +16,7 @@ jobs:
     outputs:
       linux-version: "ubuntu-26.04"
       windows-version: "windows-latest"
-      uv-version: "0.13.4"
+      uv-version: "0.14.0"
 
     steps:
       - name: "Set Statics"
@@ -38,7 +38,7 @@ jobs:
         uses: "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
 
       - name: "Install the latest version of uv"
-        uses: "astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e"
+        uses: "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951"
         with:
           version: "${{ needs.set-statics.outputs.uv-version }}"
           enable-cache: true
@@ -61,7 +61,7 @@ jobs:
         uses: "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
 
       - name: "Install the latest version of uv"
-        uses: "astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e"
+        uses: "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951"
         with:
           version: "${{ needs.set-statics.outputs.uv-version }}"
           enable-cache: true
