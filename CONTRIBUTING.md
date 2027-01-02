@@ -30,9 +30,8 @@ Be sure to run the expected formatters and linters prior to opening the PR.
 ### Tests
 
   - Smaller tests are easier to work with
-  - Mock at a minimum
   - No test should be dependent on another
-  - No test should be dependent on secrets/tokens
+  - No test should be dependent on secrets or tokens
 
 ---
 
@@ -49,6 +48,8 @@ linting, and tests. Using nox is completely optional, all sessions can be
 manually recreated. These instructions will not cover those cases.
 
 ## Nox Sessions
+
+Nox provides most of the common workflows that you will need to work with this project.
 
 ### Developer Install
 

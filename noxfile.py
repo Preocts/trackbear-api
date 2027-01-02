@@ -15,14 +15,9 @@ _file_python_version = pathlib.Path(".python-version").read_text()
 _uv_python_version = os.getenv("UV_PYTHON", "")
 # Favor the UV_PYTHON environment variable as this should override the .python-version
 PYTHON_VERSION = _uv_python_version or _file_python_version
-PYTHON_VERSION_MATRIX = (
-    "3.11",
-    "3.12",
-    "3.13",
-    "3.14",
-    "3.15",
-    "3.16",
-)
+
+_project_config = nox.project.load_toml("pyproject.toml")
+PYTHON_VERSION_MATRIX = nox.project.python_versions(_project_config)
 
 # What we allowed to clean (delete)
 CLEANABLE_TARGETS = [
