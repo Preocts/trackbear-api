@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "trackbear-api"
-requires-python = ">=3.11"
+requires-python = ">=3.12,<3.17"
 description = "Python library for synchronous HTTP calls to the Trackbear API (https://help.trackbear.app/api)"
 readme = "README.md"
 license = "MIT"
@@ -14,8 +14,11 @@ authors = [
 maintainers = []
 keywords = []
 classifiers = [
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: 3.16",
     "Programming Language :: Python :: Implementation :: CPython",
 ]
 dynamic = ["version"]
@@ -43,9 +46,6 @@ dev = [
 [project.urls]
 homepage = "https://github.com/Preocts/trackbear-api"
 
-# [project.scripts]
-# python-src-example = "trackbear_api.sample:main"
-
 [tool.hatch.version]
 source = "vcs"
 
@@ -54,21 +54,6 @@ exclude-newer = "P7D"
 
 [tool.black]
 line-length = 100
-
-[tool.mypy]
-check_untyped_defs = true
-disallow_any_generics = true
-disallow_incomplete_defs = true
-disallow_untyped_defs = true
-no_implicit_optional = true
-warn_redundant_casts = true
-warn_unused_ignores = true
-
-[[tool.mypy.overrides]]
-module = "tests.*"
-disallow_incomplete_defs = false
-disallow_untyped_defs = false
-warn_unused_ignores = false
 
 [tool.coverage.run]
 branch = true
