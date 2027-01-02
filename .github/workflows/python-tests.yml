@@ -50,7 +50,7 @@ jobs:
         shell: "bash"
         run: |
           export TOTAL=$(python -c "import json;print(json.load(open('coverage.json'))['totals']['percent_covered_display'])")
-          echo "COVERAGE-TOTAL-$RUNNER_OS=$TOTAL" >> $GITHUB_ENV
+          echo "COVERAGE-TOTAL-$RUNNER_OS=$TOTAL" >> $GITHUB_STEP_SUMMARY
 
   linters-and-formatters:
     name: "linters and formatters"
