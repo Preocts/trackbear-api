@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import os
-import functools
 import pathlib
 import shutil
 
@@ -16,6 +15,14 @@ _file_python_version = pathlib.Path(".python-version").read_text()
 _uv_python_version = os.getenv("UV_PYTHON", "")
 # Favor the UV_PYTHON environment variable as this should override the .python-version
 PYTHON_VERSION = _uv_python_version or _file_python_version
+PYTHON_VERSION_MATRIX = (
+    "3.11",
+    "3.12",
+    "3.13",
+    "3.14",
+    "3.15",
+    "3.16",
+)
 
 # What we allowed to clean (delete)
 CLEANABLE_TARGETS = [
@@ -26,7 +33,6 @@ CLEANABLE_TARGETS = [
     "./.coverage.*",
     "./coverage.json",
     "./htmlcov",
-    "./**/.mypy_cache",
     "./**/.pytest_cache",
     "./**/__pycache__",
     "./**/*.pyc",
@@ -69,35 +75,40 @@ def create_dev_environment(session: nox.Session) -> None:
     session.run_install("uv", "sync")
 
 
-@nox.session(name="test", python=PYTHON_VERSION)
+@nox.session(name="test-setup", python=PYTHON_VERSION)
+def run_setup_for_tests(session: nox.Session) -> None:
+    """Setup steps for tests."""
+    session.run_install("uv", "sync", *UV_ARGS)
+    session.run("uv", "run", *UV_ARGS, "coverage", "erase")
+
+
+@nox.session(
+    name="test-matrix",
+    python=PYTHON_VERSION_MATRIX,
+    requires=["test-setup"],
+)
+def run_tests_against_version_matrix(session: nox.Session) -> None:
+    """Run pytest against a matrix of python versions. Extra arguements passed to pytest."""
+    session.run_install("uv", "sync", *UV_ARGS)
+
+    session.run(
+        "uv",
+        "run",
+        *UV_ARGS,
+        "coverage",
+        "run",
+        "--parallel-mode",
+        "--module",
+        "pytest",
+        *session.posargs,
+    )
+
+
+@nox.session(name="test", python=PYTHON_VERSION, requires=["test-matrix"])
 def run_tests_with_coverage(session: nox.Session) -> None:
-    """Run pytest in isolated environment, display coverage. Extra arguements passed to pytest."""
-    partial = "partial-coverage" in session.posargs
-
-    session.run_install("uv", "sync", *UV_ARGS)
-
-    coverage = functools.partial(session.run, "uv", "run", *UV_ARGS, "coverage")
-
-    coverage("erase")
-
-    if partial:
-        session.posargs.remove("partial-coverage")
-        coverage("run", "--parallel-mode", "--module", "pytest", *session.posargs)
-    else:
-        coverage("run", "--module", "pytest", *session.posargs)
-        coverage("report", "--show-missing")
-
-
-@nox.session(name="combine", python=PYTHON_VERSION)
-def combine_coverage(session: nox.Session) -> None:
-    """Combine parallel-mode coverage files and produce reports."""
-    session.run_install("uv", "sync", *UV_ARGS)
-
-    coverage = functools.partial(session.run, "uv", "run", *UV_ARGS, "coverage")
-
-    coverage("combine")
-    coverage("report", "--show-missing")
-    coverage("json")
+    """Run pytest in isolated environments, display coverage. Extra arguements passed to pytest."""
+    session.run("uv", "run", *UV_ARGS, "coverage", "report", "--show-missing")
+    session.run("uv", "run", *UV_ARGS, "coverage", "json")
 
 
 @nox.session(name="lint", python=PYTHON_VERSION)

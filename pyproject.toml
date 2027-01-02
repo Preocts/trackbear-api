@@ -73,6 +73,7 @@ warn_unused_ignores = false
 [tool.coverage.run]
 branch = true
 source = ["src", "tests"]
+parallel = true
 
 [tool.coverage.paths]
 source = ["src/", "*/site-packages", "*/src"]
