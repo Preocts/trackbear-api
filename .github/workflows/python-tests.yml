@@ -47,9 +47,10 @@ jobs:
         run: "uvx nox --session test"
 
       - name: "Post summary to step summary"
+        shell: "bash"
         run: |
           export TOTAL=$(python -c "import json;print(json.load(open('coverage.json'))['totals']['percent_covered_display'])")
-          echo "COVERAGE-TOTAL=$TOTAL" >> $GITHUB_ENV
+          echo "COVERAGE-TOTAL-$RUNNER_OS=$TOTAL" >> $GITHUB_ENV
 
   linters-and-formatters:
     name: "linters and formatters"
